@@ -18,6 +18,15 @@ impl<T: Serialize + SequenceAlloc> Serialize for Sequence<T> {
     where
         S: Serializer,
     {
+        #[cfg(rosidl_buffer_support)]
+        if let Some(cpu) = T::sequence_to_cpu(self).map_err(serde::ser::Error::custom)? {
+            return cpu.serialize(serializer);
+        }
+        if self.is_rosidl_buffer() {
+            return Err(serde::ser::Error::custom(
+                "serializing opaque storage requires the rosidl_buffer C helpers",
+            ));
+        }
         let mut seq = serializer.serialize_seq(Some(self.len()))?;
         for element in self.iter() {
             seq.serialize_element(element)?;

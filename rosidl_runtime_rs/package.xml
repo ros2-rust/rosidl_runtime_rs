@@ -13,7 +13,9 @@
   <author email="jacob.a.hassold.civ@army.mil">Jacob Hassold</author>
   <author email="nnmmgit@gmail.com">Nikolai Morin</author>
 
+  <depend>rcutils</depend>
   <depend>rosidl_runtime_c</depend>
+  <depend condition="$ROS_DISTRO >= lyrical">rosidl_buffer</depend>
   <export>
     <build_type>ament_cargo</build_type>
   </export>

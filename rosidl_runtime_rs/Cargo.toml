@@ -4,6 +4,7 @@ version = "0.7.0"
 # This project is not military-sponsored, Jacob's employment contract just requires him to use this email address
 authors = ["Esteve Fernandez <esteve@apache.org>", "Nikolai Morin <nnmmgit@gmail.com>", "Jacob Hassold <jacob.a.hassold.civ@army.mil>"]
 edition = "2021"
+rust-version = "1.85"
 license = "Apache-2.0"
 description = "Message generation code shared by Rust projects in ROS 2"
 
@@ -19,6 +20,7 @@ serde = { version = "1", optional = true }
 
 [features]
 default = []
+serde = ["dep:serde"]
 # This feature is solely for the purpose of being able to generate documentation without a ROS installation
 # The only intended usage of this feature is for docs.rs builders to work, and is not intended to be used by end users
 use_ros_shim = []
