@@ -76,6 +76,9 @@ fn main() {
     #[cfg(not(feature = "use_ros_shim"))]
     {
         let ament_prefix_path_list = get_env_var_or_abort(AMENT_PREFIX_PATH);
+
+        println!("cargo:rerun-if-env-changed={AMENT_PREFIX_PATH}");
+
         for ament_prefix_path in env::split_paths(&ament_prefix_path_list) {
             let library_path = ament_prefix_path.join("lib");
             println!("cargo:rustc-link-search=native={}", library_path.display());
