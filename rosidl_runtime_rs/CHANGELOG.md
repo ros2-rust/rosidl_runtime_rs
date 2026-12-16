@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1](https://github.com/ros2-rust/rosidl_runtime_rs/compare/v0.7.0...v0.7.1) - 2026-12-16
+
+### Fixed
+
+- *(build)* rerun the build script when AMENT_PREFIX_PATH changes ([#31](https://github.com/ros2-rust/rosidl_runtime_rs/pull/31))
+
 ## [0.7.0](https://github.com/ros2-rust/rosidl_runtime_rs/compare/v0.6.1...v0.7.0) - 2026-09-05
 
 ### Fixed
