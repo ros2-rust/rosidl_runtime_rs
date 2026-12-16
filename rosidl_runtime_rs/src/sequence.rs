@@ -206,9 +206,20 @@ impl<T: SequenceAlloc + Clone> From<&[T]> for Sequence<T> {
     }
 }
 
+/// Allocates the sequence once and moves each element into its slot.
+///
+/// Going through `FromIterator` instead would route every element through
+/// `extend`, whose per-element capacity check and indexed store keep the loop
+/// from being vectorised. For primitive element types that turns what is one
+/// `memcpy`'s worth of work into an element-at-a-time copy, which dominates
+/// `into_rmw_message` for large messages published by value.
 impl<T: SequenceAlloc> From<Vec<T>> for Sequence<T> {
     fn from(v: Vec<T>) -> Self {
-        Sequence::from_iter(v)
+        let mut seq = Sequence::new(v.len());
+        for (slot, elem) in seq.iter_mut().zip(v) {
+            *slot = elem;
+        }
+        seq
     }
 }
 
@@ -849,6 +860,20 @@ mod tests {
             let seq: Sequence<u8> = Sequence::from(&xs[..]);
             let ys: Vec<u8> = seq.into();
             xs == ys
+        }
+    }
+
+    quickcheck! {
+        fn test_from_vec_primitive_quickcheck(xs: Vec<u8>) -> bool {
+            let seq: Sequence<u8> = xs.clone().into();
+            seq.as_slice() == xs.as_slice()
+        }
+    }
+
+    quickcheck! {
+        fn test_from_vec_string_quickcheck(xs: Vec<crate::String>) -> bool {
+            let seq: Sequence<crate::String> = xs.clone().into();
+            seq.as_slice() == xs.as_slice()
         }
     }
 }
